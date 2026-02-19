@@ -24,6 +24,10 @@ class UserInput(BaseModel):
 def home():
     return {"message":"Weight Prediction API running"}
 
+@app.get("/health")
+async def health():
+    return {"status": "ok"}
+
 @app.post("/predict")
 def predict(data:UserInput):
     gender_enc=encoders["Gender"].transform([data.gender])[0]
