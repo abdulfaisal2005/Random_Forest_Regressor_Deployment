@@ -28,6 +28,14 @@ def home():
 async def health():
     return {"status": "ok"}
 
+@app.get("/debug/encoders")
+def debug_encoders():
+    return {
+        "gender": encoders["Gender"].classes_.tolist(),
+        "activity": encoders["Physical Activity Level"].classes_.tolist(),
+        "sleep": encoders["Sleep Quality"].classes_.tolist()
+    }
+
 @app.post("/predict")
 def predict(data:UserInput):
     gender_enc=encoders["Gender"].transform([data.gender])[0]
