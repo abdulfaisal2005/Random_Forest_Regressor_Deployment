@@ -4,7 +4,6 @@ import pandas as pd
 import joblib
 
 app=FastAPI()
-
 model=joblib.load("model/weight_model.pkl")
 encoders=joblib.load("model/label_encoders.pkl")
 
@@ -55,6 +54,10 @@ def predict(data:UserInput):
         "Stress Level": data.stress
     }])
 
-    prediction=model.predict(input_df)[0]
+    predicted_chage=model.predict(input_df)[0]
+    final_weight=data.current_Weight+predicted_chage
 
-    return {"Predicted_final_Weight":float(prediction)}
+    return {
+        "predicted_weight_change":float(predicted_chage),
+        "final_weight":float(final_weight)
+    }
